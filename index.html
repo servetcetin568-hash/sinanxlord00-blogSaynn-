@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinanxlord Fitness Blog</title><style>
+
+:root{
+--bg:#111;
+--card:#1e1e1e;
+--accent:#ff9800;
+--text:#fff;
+}
+
+body{
+margin:0;
+font-family:Arial;
+background:var(--bg);
+color:var(--text);
+}
+
+.light{
+--bg:#f4f4f4;
+--card:#fff;
+--text:#111;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+padding:12px 20px;
+background:#000;
+}
+
+.hero{
+height:230px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#222;
+}
+
+.hero h1{
+background:rgba(0,0,0,0.6);
+padding:20px;
+border-radius:10px;
+}
+
+.container{
+padding:30px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:var(--card);
+padding:20px;
+border-radius:10px;
+margin-bottom:25px;
+}
+
+.button{
+background:var(--accent);
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.movies{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.movie{
+background:var(--card);
+padding:15px;
+border-radius:8px;
+text-align:center;
+}
+
+.comment{
+background:#000;
+padding:12px;
+margin-top:10px;
+border-radius:6px;
+}
+
+.admin{
+margin-top:20px;
+padding:15px;
+background:#000;
+border-radius:8px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#000;
+}
+
+</style></head><body><div class="topbar">
+⏰ <span id="clock"></span>
+👥 Ziyaretçi: <span id="counter"></span>
+<button onclick="toggleMode()">Mod</button>
+</div><section class="hero">
+<h1>Sinanxlord Fitness Blog</h1>
+</section><div class="container"><div class="card">
+<h2>Motivasyon</h2>
+<p>"Disiplin güçlü bir vücut ve güçlü bir karakterin temelidir."</p>
+</div><!-- BLOG LİSTESİ --><div id="blogList"></div><!-- FİTNESS PROGRAM --><div class="card">
+<h2>Fitness Antrenman Programı</h2><button class="button" onclick="showPlan()">Programı Aç</button>
+
+<div id="plan" style="display:none"><h3>1.Gün – Sırt & Biceps</h3>
+<ul>
+<li>V Bar Lat Pulldown – 5x8-10</li>
+<li>Reverse Lat Pulldown – 4x12-15</li>
+<li>Seated Row – 4x10-12</li>
+<li>One Arm Machine Row – 3x10+10</li>
+<li>Straight Arm Pulldown – 4x15-20</li>
+<li>Biceps Curl – 4x12-15</li>
+<li>Dumbell Hammer Curl – 4x10-12</li>
+</ul><h3>2.Gün – Göğüs & Arka Kol</h3>
+<ul>
+<li>Bench Press – 5x8-10</li>
+<li>Cable Crossover – 4x12-15</li>
+<li>Dumbell Fly – 4x10-12</li>
+<li>Incline Smith Machine Press – 5x10-12</li>
+<li>Incline Cable Fly – 3x15-20</li>
+<li>Rope Pushdown – 4x12-15</li>
+<li>Overhead Rope Extension</li>
+<li>V Bar Pushdown – 4x10/10</li>
+<li>One Arm Cable Kickback – 3x15</li>
+</ul><h3>3.Gün – Kardiyo</h3>
+<ul>
+<li>30 Dakika Kardiyo</li>
+<li>Karın Çalışması</li>
+</ul><h3>4.Gün – Omuz & Kol</h3>
+<ul>
+<li>Shoulder Press – 5x8-10</li>
+<li>Lateral Raises – 5x10-12</li>
+<li>Face Pull – 3x15-20</li>
+<li>Dumbell Front Raises – 4x12+12</li>
+<li>Barbell Shrug – 4x10-12</li>
+<li>Triceps Pushdown + Cable Biceps Curl</li>
+<li>Reverse Pushdown + Rope Hammer Curl</li>
+</ul></div></div><!-- YORUM SİSTEMİ --><div class="card">
+<h3>Yorum Yap</h3><input id="name" placeholder="İsim">
+<textarea id="comment" placeholder="Yorum"></textarea><button onclick="sendComment()">Gönder</button>
+
+<div id="comments"></div></div><!-- ADMIN PANEL --><div class="admin"><h3>Admin Panel</h3><input id="user" placeholder="Kullanıcı adı">
+<input id="pass" type="password" placeholder="Şifre"><button onclick="login()">Giriş</button>
+
+<div id="adminPanel" style="display:none;"><h4>Blog Ekle</h4><input id="title" placeholder="Başlık">
+<textarea id="content" placeholder="Yazı"></textarea><button onclick="addBlog()">Yayınla</button>
+
+</div></div></div><footer>
+© 2026 Sinanxlord Fitness Blog
+</footer><!-- Firebase --><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script><script>
+
+const firebaseConfig = {
+apiKey: "AIzaSyCEy7E-8ZIBvsUHOvAri66j3nueiw-juYU",
+authDomain: "sinanxlord00.firebaseapp.com",
+databaseURL: "https://sinanxlord00-default-rtdb.firebaseio.com/",
+projectId: "sinanxlord00",
+storageBucket: "sinanxlord00.firebasestorage.app",
+messagingSenderId: "361997173495",
+appId: "1:361997173495:web:de78271d866286b69649f2"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+
+// Saat
+
+setInterval(()=>{
+document.getElementById("clock").innerText=
+new Date().toLocaleTimeString("tr-TR")
+},1000)
+
+
+// Ziyaretçi sayacı
+
+let counterRef = db.ref("counter");
+
+counterRef.once("value",snap=>{
+let val = snap.val() || 0
+counterRef.set(val+1)
+})
+
+counterRef.on("value",snap=>{
+document.getElementById("counter").innerText = snap.val()
+})
+
+
+// Yorum sistemi
+
+function sendComment(){
+
+let name = document.getElementById("name").value
+let text = document.getElementById("comment").value
+
+db.ref("comments").push({
+name:name,
+text:text
+})
+
+}
+
+db.ref("comments").on("child_added",snap=>{
+
+let c = snap.val()
+
+let div = document.createElement("div")
+div.className="comment"
+
+div.innerHTML="<b>"+c.name+"</b><br>"+c.text
+
+document.getElementById("comments").appendChild(div)
+
+})
+
+
+// Blog sistemi
+
+function addBlog(){
+
+let title=document.getElementById("title").value
+let content=document.getElementById("content").value
+
+db.ref("blogs").push({
+title:title,
+content:content
+})
+
+}
+
+db.ref("blogs").on("child_added",snap=>{
+
+let b=snap.val()
+
+let div=document.createElement("div")
+div.className="card"
+
+div.innerHTML="<h2>"+b.title+"</h2><p>"+b.content+"</p>"
+
+document.getElementById("blogList").appendChild(div)
+
+})
+
+
+// Admin login
+
+function login(){
+
+let u=document.getElementById("user").value
+let p=document.getElementById("pass").value
+
+if(u=="admin" && p=="1234"){
+
+document.getElementById("adminPanel").style.display="block"
+
+alert("Admin girişi başarılı")
+
+}else{
+
+alert("Hatalı giriş")
+
+}
+
+}
+
+
+// Plan açma
+
+function showPlan(){
+
+let p=document.getElementById("plan")
+
+p.style.display=p.style.display=="block"?"none":"block"
+
+}
+
+
+// Dark Mode
+
+function toggleMode(){
+
+document.body.classList.toggle("light")
+
+}
+
+</script></body>
+</html>
